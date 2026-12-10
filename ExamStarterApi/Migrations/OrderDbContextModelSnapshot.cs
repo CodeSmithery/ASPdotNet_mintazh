@@ -57,7 +57,7 @@ namespace ExamStarterApi.Migrations
                             CustomerEmail = "john.doe@example.com",
                             CustomerName = "John Doe",
                             IsCompleted = true,
-                            OrderDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OrderDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -65,7 +65,7 @@ namespace ExamStarterApi.Migrations
                             CustomerEmail = "tohn.poe@example.com",
                             CustomerName = "Tohn Poe",
                             IsCompleted = false,
-                            OrderDate = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OrderDate = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -73,7 +73,7 @@ namespace ExamStarterApi.Migrations
                             CustomerEmail = "bohn.toe@example.com",
                             CustomerName = "Bohn Toe",
                             IsCompleted = true,
-                            OrderDate = new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OrderDate = new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

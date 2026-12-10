@@ -58,9 +58,9 @@ namespace ExamStarterApi.Migrations
                 columns: new[] { "Id", "CustomerEmail", "CustomerName", "IsCompleted", "OrderDate" },
                 values: new object[,]
                 {
-                    { 1, "john.doe@example.com", "John Doe", true, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
-                    { 2, "tohn.poe@example.com", "Tohn Poe", false, new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
-                    { 3, "bohn.toe@example.com", "Bohn Toe", true, new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
+                    { 1, "john.doe@example.com", "John Doe", true, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
+                    { 2, "tohn.poe@example.com", "Tohn Poe", false, new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
+                    { 3, "bohn.toe@example.com", "Bohn Toe", true, new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Utc) }
                 });
 
             migrationBuilder.InsertData(

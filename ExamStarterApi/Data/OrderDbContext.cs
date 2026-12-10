@@ -18,7 +18,7 @@ namespace ExamStarterApi.Data
                 Id = 1,
                 CustomerName = "John Doe",
                 CustomerEmail = "john.doe@example.com",
-                OrderDate = DateTime.Parse("2026-01-01"),
+                OrderDate = DateTime.SpecifyKind(DateTime.Parse("2026-01-01"), DateTimeKind.Utc),
                 IsCompleted = true,
             },
             new Order
@@ -26,7 +26,7 @@ namespace ExamStarterApi.Data
                 Id = 2,
                 CustomerName = "Tohn Poe",
                 CustomerEmail = "tohn.poe@example.com",
-                OrderDate = DateTime.Parse("2026-06-01"),
+                OrderDate = DateTime.SpecifyKind(DateTime.Parse("2026-06-01"), DateTimeKind.Utc),
                 IsCompleted = false,
             },
             new Order
@@ -34,7 +34,7 @@ namespace ExamStarterApi.Data
                 Id = 3,
                 CustomerName = "Bohn Toe",
                 CustomerEmail = "bohn.toe@example.com",
-                OrderDate = DateTime.Parse("2026-03-01"),
+                OrderDate = DateTime.SpecifyKind(DateTime.Parse("2026-03-01"), DateTimeKind.Utc),
                 IsCompleted = true,
             }
             );
