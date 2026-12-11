@@ -1,4 +1,5 @@
 ﻿using ExamStarterApi.Data;
+using ExamStarterApi.Domain;
 using ExamStarterApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -69,6 +70,24 @@ namespace ExamStarterApi.Controllers
                     Description = i.Description
                 }).ToList()
             });
+        }
+        [HttpPost]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(400)]
+        public async Task<ActionResult<OrderResponse>> Create(CreateOrderRequest request)
+        {
+            var order = new Order
+            {
+                CustomerName = request.CustomerName,
+                CustomerEmail = request.CustomerEmail ?? "",
+                OrderDate = request.OrderDate,
+                IsCompleted = false
+            };
+            _db.Orders.Add(order);
+            await _db.SaveChangesAsync();
+            return CreatedAtAction
+                (nameof(GetById),
+                new { Id = order.Id }, order);
         }
     }
 }
