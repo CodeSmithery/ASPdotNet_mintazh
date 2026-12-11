@@ -89,5 +89,25 @@ namespace ExamStarterApi.Controllers
                 (nameof(GetById),
                 new { Id = order.Id }, order);
         }
+        [HttpGet("OrderSummary")]
+        [Produces("application/json")]
+        [ProducesResponseType(typeof(List<OrderSummary>),(200))]
+        public async Task<ActionResult<List<OrderSummary>>> OrderSummary()
+        {
+            var result = await _db.Orders
+                .Include(x => x.OrderItems)
+                .Select(x => new OrderSummary
+                {
+                    OrderId = x.Id,
+                    CustomerName = x.CustomerName,
+                    ItemCount = x.OrderItems.Count(),
+                    TotalPrice = x.OrderItems.Sum(
+                        i => i.Quantity * i.UnitPrice)
+
+                }).ToListAsync();
+
+            return Ok(result);
+        }
+
     }
 }
